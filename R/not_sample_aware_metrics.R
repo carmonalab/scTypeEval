@@ -75,7 +75,7 @@ nsa_rogue <- function(scTypeEval,
    rogue_scores <- ROGUE::rogue(rogue_counts,
                                 labels = labels,
                                 samples = rep("s", length(labels)),
-                                platform = "UMI") %>% 
+                                platform = "UMI") |>
       unlist()
    
    # refactor to scTypeEval results
