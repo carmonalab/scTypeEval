@@ -1486,15 +1486,14 @@ get_consistency <- function(scTypeEval,
 
    diss_metric <- intersect(consistency_metric, dissimilarity_metrics)
    other_metric <- setdiff(consistency_metric, dissimilarity_metrics)
-   needs_diss_assay <- length(diss_metric) > 0 ||
-      "MetaNeighbor_Supervised" %in% consistency_metric
+   needs_diss_assay <- length(diss_metric) > 0
 
    consist <- data.frame()
    
    if (needs_diss_assay) {
       diss.assays <- check_dissimilarity_assays(scTypeEval,
                                                 slot = dissimilarity_slot,
-                                                on_missing = "warning")
+                                                on_missing = "stop")
    }
 
    if (length(diss_metric) > 0) {

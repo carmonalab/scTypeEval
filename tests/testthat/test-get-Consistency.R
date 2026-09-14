@@ -303,13 +303,10 @@ test_that("get_consistency computes MetaNeighbor_Supervised without dissimilarit
 
   sceval <- create_processed_scTypeEval()
 
-  expect_warning(
-    consistency <- get_consistency(
-      sceval,
-      consistency_metric = "MetaNeighbor_Supervised",
-      verbose = FALSE
-    ),
-    "No dissimilarity assays found"
+  consistency <- get_consistency(
+    sceval,
+    consistency_metric = "MetaNeighbor_Supervised",
+    verbose = FALSE
   )
 
   expect_s3_class(consistency, "data.frame")
@@ -375,13 +372,11 @@ test_that("get_consistency computes all non-dissimilarity metrics", {
     "nsa_cLISI"
   )
 
-  expect_warning(
-    consistency <- get_consistency(
-      sceval,
-      consistency_metric = expected_metrics,
-      verbose = FALSE
-    ),
-    "No dissimilarity assays found"
+
+  consistency <- get_consistency(
+    sceval,
+    consistency_metric = expected_metrics,
+    verbose = FALSE
   )
 
   expect_s3_class(consistency, "data.frame")
