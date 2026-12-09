@@ -87,7 +87,7 @@ This package is supported on macOS, Linux, and Windows through continuous integr
     - `BiocParallel (>= 1.34.2)`
     - `dplyr (>= 1.1.4)`
     - `tidyr (>= 1.3.1)`
-    - `scran (>= 1.30.2)`
+    - `scrapper (>= 1.6.0)`
     - `bluster (>= 1.12.0)`
     - `ggplot2 (>= 3.5.1)`
     - `ggrepel (>= 0.9.6)`
@@ -164,7 +164,7 @@ Dissimilarity and subsequently consistency will be evaluated using these feature
 # Identify highly variable genes (HVGs)
 sceval <- run_hvg(
   scTypeEval = sceval,
-  var_method = "scran",   # method to compute HVGs
+  var_method = "scrapper",   # method to compute HVGs
   ngenes = 2000,          # number of HVGs to retain
   sample = TRUE   # whether to perform sample-level blocking
 )
@@ -172,7 +172,7 @@ sceval <- run_hvg(
 # Identify marker genes per cell type
 sceval <- run_gene_markers(
   scTypeEval = sceval,
-  method = "scran.findMarkers", # supported: scran.findMarkers
+  method = "scrapper.scoreMarkers", # supported: scrapper.scoreMarkers
   ngenes_celltype = 50          # max markers per cell type
 )
 ```
@@ -314,7 +314,7 @@ Example of results table:
 
 Based on our benchmark across **31 real scRNA-seq datasets**, we recommend the following ISC metric choices:
 
-By default (and in the benchmark), these metrics are computed on **highly variable genes (HVGs) identified with `scran`** via `run_hvg(var_method = "scran")`.
+By default (and in the benchmark), these metrics are computed on **highly variable genes (HVGs) identified with `scrapper`** via `run_hvg(var_method = "scrapper")`.
 
 In our benchmark we observed a trade-off: some metrics are more sensitive to **global, gradual signal degradation**, while others are more sensitive to **local structural inconsistencies/over-partitioning**, so we recommend using one from each class.
 
@@ -336,7 +336,7 @@ library(scTypeEval)
 
 ## Assumes you already created `sceval` and ran processing (see Usage above)
 
-# Default feature space used in the benchmark: scran HVGs, sample-blocked,
+# Default feature space used in the benchmark: scrapper HVGs, sample-blocked,
 # on single-cell data
 # Also, we recommend removing from selected genes within HVG the black listed
 # genes with high inter-sample variability
@@ -348,7 +348,7 @@ bl <- list(black_list$TCR,
        
 sceval <- run_hvg(
   scTypeEval = sceval,
-  var_method = "scran",
+  var_method = "scrapper",
   ngenes = 2000,
   sample = TRUE,
   aggregation = "single-cell",
