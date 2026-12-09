@@ -1,5 +1,18 @@
 # scTypeEval News
 
+## Version 1.3.1 (2026-12-09)
+
+### Bug Fixes
+
+* Fixed deprecation warnings raised under R 4.6 by `scran` (`findMarkers`, `pairwiseTTests`, `modelGeneVar`, `fitTrendVar`, `getTopHVGs`), which appeared when running examples in `R CMD check`.
+
+### Changes
+
+* Replaced `scran` with its successor `scrapper` (`modelGeneVariances`, `chooseHighlyVariableGenes` and `scoreMarkers`); `scrapper (>= 1.6.0)` replaces `scran` in `Imports`.
+* Renamed `run_hvg(var_method = "scran")` to `"scrapper"` (default) and `run_gene_markers(method = "scran.findMarkers")` to `"scrapper.scoreMarkers"` (default). The resulting gene list is now stored as `scrapper.scoreMarkers`. The old names are no longer accepted.
+* Marker genes are now selected by log-fold change and Cohen's d against at least 60% of the other cell types (no p-values/FDR), so HVG and marker lists differ slightly from previous versions.
+* Updated documentation, README, vignettes and tests to the new names.
+
 ## Version 1.1.2 (2026-07-16)
 
 ### New Features
