@@ -4,7 +4,7 @@ author:
   - name: Josep Garnica
     affiliation: University of Geneva
     email: josep.garnicacaparros@unige.ch
-date: "`r Sys.Date()`"
+date: "2026-12-09"
 output:
   BiocStyle::html_document:
     toc: true
