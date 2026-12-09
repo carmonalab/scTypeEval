@@ -472,7 +472,7 @@ add_processed_data <- function(scTypeEval,
 #'
 #' @param scTypeEval An `scTypeEval` object containing normalized data (see \code{run_processing_data}).
 #' @param var_method Character string specifying the method for identifying highly
-#'   variable genes. Options: `"scran"` (default) or `"basic"`.
+#'   variable genes. Options: `"scrapper"` (default) or `"basic"`.
 #' @param ngenes Integer specifying the number of highly variable genes to retain
 #'   (default: `2000`).
 #' @param sample Logical indicating whether to leverage sample information when
@@ -498,7 +498,7 @@ add_processed_data <- function(scTypeEval,
 #' - Genes present in the blacklist (\code{black_list}) are removed before HVG selection.
 #' - Available HVG methods:
 #'   \itemize{
-#'     \item \code{"scran"}: Uses \pkg{scrapper}'s \link[scrapper]{modelGeneVariances} function to
+#'     \item \code{"scrapper"}: Uses \pkg{scrapper}'s \link[scrapper]{modelGeneVariances} function to
 #'     (the successor of \pkg{scran}'s \code{modelGeneVar}) model gene-specific variance and identify biologically variable genes.
 #'     \item \code{"basic"}: A simple variance-to-mean approach ranking genes by
 #'     coefficient of variation, selecting the top \code{ngenes}.
@@ -534,7 +534,7 @@ add_processed_data <- function(scTypeEval,
 
 
 run_hvg <- function(scTypeEval,
-                    var_method = "scran",
+                    var_method = "scrapper",
                     ngenes = 2000,
                     sample = TRUE,
                     aggregation = "single-cell",
@@ -583,7 +583,7 @@ run_hvg <- function(scTypeEval,
                                    sample = sample,
                                    bparam = param,
                                    ...),
-                 "scran" = get_gene_var(norm_mat = mat,
+                 "scrapper" = get_gene_var(norm_mat = mat,
                                        sample = sample,
                                        ngenes = ngenes,
                                        bparam = param,
@@ -608,10 +608,10 @@ run_hvg <- function(scTypeEval,
 #' @param method A character string specifying the marker gene identification
 #'   method. Currently supported:
 #'   \itemize{
-#'     \item `"scran.findMarkers"` — Uses \pkg{scrapper}'s
+#'     \item `"scrapper.scoreMarkers"` — Uses \pkg{scrapper}'s
 #'     \link[scrapper]{scoreMarkers} (the successor of \pkg{scran}'s \code{findMarkers}).
 #'   }
-#'   Default: `"scran.findMarkers"`.
+#'   Default: `"scrapper.scoreMarkers"`.
 #' @param ngenes_celltype Integer specifying the max number of marker genes to retain
 #'   per cell type (default: `50`).
 #' @param aggregation Method to group cells stored in `scTypeEval@data`, either `"single-cell"` or `"pseudobulk"`. Default is `"single-cell"`.
@@ -635,7 +635,7 @@ run_hvg <- function(scTypeEval,
 #' - Both cell identities and sample annotations are automatically extracted
 #'   from the normalized data.
 #' - Genes present in the blacklist (\code{black_list}) are removed before marker selection.
-#' - For `"scran.findMarkers"`, \pkg{scrapper}'s \code{scoreMarkers} is applied
+#' - For `"scrapper.scoreMarkers"`, \pkg{scrapper}'s \code{scoreMarkers} is applied
 #'   blocking by sample. Per cell type, genes with a positive log-fold change and Cohen's d
 #'   against at least 60\% of the other cell types are ranked by that log-fold change.
 #'   
@@ -662,7 +662,7 @@ run_hvg <- function(scTypeEval,
 #'
 #' # Identify marker genes per cell type
 #' sceval <- run_gene_markers(sceval,
-#'  method = "scran.findMarkers",
+#'  method = "scrapper.scoreMarkers",
 #'  ngenes_celltype = 10,
 #'  verbose = FALSE)
 #'
@@ -673,7 +673,7 @@ run_hvg <- function(scTypeEval,
 
 
 run_gene_markers <- function(scTypeEval,
-                            method = c("scran.findMarkers"),
+                            method = c("scrapper.scoreMarkers"),
                             ngenes_celltype = 50,
                             aggregation = "single-cell",
                             black_list = NULL,
@@ -684,8 +684,8 @@ run_gene_markers <- function(scTypeEval,
                             ...){
    
    method <- method[1]
-   if(!method %in% c("scran.findMarkers")){
-      stop("Supported gene markes definitions is `scran.findMarkers`")
+   if(!method %in% c("scrapper.scoreMarkers")){
+      stop("Supported gene markes definitions is `scrapper.scoreMarkers`")
    }
    
    black_list <- check_blacklist(scTypeEval, black_list, verbose = verbose)
@@ -709,7 +709,7 @@ run_gene_markers <- function(scTypeEval,
    
    if(verbose){message("Computing cell type markers for ", names(norm.mat@ident),  "... \n")}
    markers <- switch(method,
-                     "scran.findMarkers" = get_deg(mat = mat,
+                     "scrapper.scoreMarkers" = get_deg(mat = mat,
                                                    ident = ident,
                                                    block = sample,
                                                    ngenes_celltype = ngenes_celltype,

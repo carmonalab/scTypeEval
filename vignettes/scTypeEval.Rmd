@@ -214,7 +214,7 @@ Identify biologically relevant features for evaluating consistency.
 # Identify HVGs using the basic method
 sceval <- run_hvg(
   scTypeEval = sceval,
-  var_method = "basic", # Method for variance modeling: "basic" or "scran"
+  var_method = "basic", # Method for variance modeling: "basic" or "scrapper"
   ngenes = 1000,        # Number of HVGs to retain
   sample = TRUE         # Perform sample-level blocking
 )
@@ -233,14 +233,14 @@ if ("HVG" %in% names(gene_lists)) {
 # Identify marker genes per cell type
 sceval <- run_gene_markers(
   scTypeEval = sceval,
-  method = "scran.findMarkers",  # Method for finding markers
+  method = "scrapper.scoreMarkers",  # Method for finding markers
   ngenes_celltype = 50           # Maximum markers per cell type
 )
 
 # View marker genes
 gene_lists <- sceval@gene_lists
-if (!is.null(gene_lists$scran.findMarkers)) {
-  head(gene_lists$scran.findMarkers, 20)
+if (!is.null(gene_lists$scrapper.scoreMarkers)) {
+  head(gene_lists$scrapper.scoreMarkers, 20)
 }
 ```
 

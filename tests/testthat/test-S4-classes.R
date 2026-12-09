@@ -123,7 +123,7 @@ test_that("Multiple gene lists can coexist", {
   sceval <- create_processed_scTypeEval() # already producing HVG
   sceval <- run_gene_markers(sceval, ngenes_celltype = 50, verbose = FALSE)
   
-  expect_true(all(c("HVG", "scran.findMarkers") %in% names(sceval@gene_lists)))
+  expect_true(all(c("HVG", "scrapper.scoreMarkers") %in% names(sceval@gene_lists)))
 })
 
 

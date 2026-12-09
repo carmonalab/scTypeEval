@@ -67,7 +67,7 @@ The test suite contains **311 comprehensive tests** across 13 test files:
 - Verbose output control
 
 #### 3. Highly Variable Genes (`test-Run-HVG.R`; 16 tests)
-- `scran` method
+- `scrapper` method
 - `basic` method
 - Sample blocking
 - Gene filtering
@@ -75,7 +75,7 @@ The test suite contains **311 comprehensive tests** across 13 test files:
 - Multiple samples support
 
 #### 4. Marker Genes (`test-Run-GeneMarkers.R`; 15 tests)
-- `scran.findMarkers` method
+- `scrapper.scoreMarkers` method
 - Gene filtering per cell type
 - Black list handling
 - Multi-sample support
@@ -230,7 +230,7 @@ These tests follow Bioconductor standards:
 ### Required for all tests:
 - testthat (>= 3.0.0)
 - Matrix
-- scran
+- scrapper
 - BiocParallel
 
 ### Optional (tests skip if unavailable):

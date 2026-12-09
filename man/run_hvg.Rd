@@ -6,7 +6,7 @@
 \usage{
 run_hvg(
   scTypeEval,
-  var_method = "scran",
+  var_method = "scrapper",
   ngenes = 2000,
   sample = TRUE,
   aggregation = "single-cell",
@@ -22,7 +22,7 @@ run_hvg(
 \item{scTypeEval}{An \code{scTypeEval} object containing normalized data (see \code{run_processing_data}).}
 
 \item{var_method}{Character string specifying the method for identifying highly
-variable genes. Options: \code{"scran"} (default) or \code{"basic"}.}
+variable genes. Options: \code{"scrapper"} (default) or \code{"basic"}.}
 
 \item{ngenes}{Integer specifying the number of highly variable genes to retain
 (default: \code{2000}).}
@@ -64,7 +64,7 @@ stored in the \code{gene_lists} slot under \code{"HVG"}.
 \item Genes present in the blacklist (\code{black_list}) are removed before HVG selection.
 \item Available HVG methods:
 \itemize{
-\item \code{"scran"}: Uses \pkg{scrapper}'s \link[scrapper]{modelGeneVariances} function to
+\item \code{"scrapper"}: Uses \pkg{scrapper}'s \link[scrapper]{modelGeneVariances} function to
 (the successor of \pkg{scran}'s \code{modelGeneVar}) model gene-specific variance and identify biologically variable genes.
 \item \code{"basic"}: A simple variance-to-mean approach ranking genes by
 coefficient of variation, selecting the top \code{ngenes}.

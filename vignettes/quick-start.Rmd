@@ -199,7 +199,7 @@ plot_pca(
 # Identify cell type markers
 sceval <- run_gene_markers(
   sceval,
-  method = "scran.findMarkers",
+  method = "scrapper.scoreMarkers",
   ngenes_celltype = 50
 )
 
@@ -207,7 +207,7 @@ sceval <- run_gene_markers(
 sceval <- run_dissimilarity(
   sceval,
   method = "Pseudobulk:Euclidean",
-  gene_list = "scran.findMarkers", # gene list recently added
+  gene_list = "scrapper.scoreMarkers", # gene list recently added
   reduction = FALSE
 )
 ```

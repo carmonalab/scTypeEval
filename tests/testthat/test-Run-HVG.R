@@ -1,10 +1,10 @@
-test_that("run_hvg identifies highly variable genes with scran method", {
+test_that("run_hvg identifies highly variable genes with scrapper method", {
   skip_if_not_installed("bluster")
   sceval <- create_processed_scTypeEval(hvg = FALSE)
   
   sceval <- run_hvg(
     sceval,
-    var_method = "scran",
+    var_method = "scrapper",
     ngenes = 100,
     sample = TRUE,
     aggregation = "single-cell",
@@ -81,13 +81,13 @@ test_that("run_hvg basic works without sample blocking", {
   expect_true("HVG" %in% names(sceval@gene_lists))
 })
 
-test_that("run_hvg scran respects ngenes parameter", {
+test_that("run_hvg scrapper respects ngenes parameter", {
   skip_if_not_installed("bluster")
   sceval <- create_processed_scTypeEval(hvg = FALSE)
   
   sceval <- run_hvg(
     sceval,
-    var_method = "scran",
+    var_method = "scrapper",
     ngenes = 50,
     sample = TRUE,
     verbose = FALSE
@@ -97,13 +97,13 @@ test_that("run_hvg scran respects ngenes parameter", {
 })
 
 
-test_that("run_hvg scran works with sample blocking", {
+test_that("run_hvg scrapper works with sample blocking", {
   skip_if_not_installed("bluster")
   sceval <- create_processed_scTypeEval(hvg = FALSE)
   
   sceval <- run_hvg(
     sceval,
-    var_method = "scran",
+    var_method = "scrapper",
     ngenes = 100,
     sample = TRUE,
     verbose = FALSE
@@ -113,14 +113,14 @@ test_that("run_hvg scran works with sample blocking", {
 })
 
 
-test_that("run_hvg scran works without sample blocking", {
+test_that("run_hvg scrapper works without sample blocking", {
   skip_if_not_installed("bluster")
   sceval <- create_processed_scTypeEval(hvg = FALSE)
   
   expect_warning(
     sceval <- run_hvg(
       sceval,
-      var_method = "scran",
+      var_method = "scrapper",
       ngenes = 100,
       sample = FALSE,
       verbose = FALSE
@@ -146,13 +146,13 @@ test_that("run_hvg basic works with pseudobulk aggregation", {
   expect_true("HVG" %in% names(sceval@gene_lists))
 })
 
-test_that("run_hvg scran works with pseudobulk aggregation", {
+test_that("run_hvg scrapper works with pseudobulk aggregation", {
   skip_if_not_installed("bluster")
   sceval <- create_processed_scTypeEval(hvg = FALSE)
   
   sceval <- run_hvg(
     sceval,
-    var_method = "scran",
+    var_method = "scrapper",
     ngenes = 100,
     aggregation = "pseudobulk",
     verbose = FALSE
@@ -208,7 +208,7 @@ test_that("run_hvg errors without processed data", {
   expect_error(
     run_hvg(
       sceval,
-      var_method = "scran",
+      var_method = "scrapper",
       ngenes = 100,
       verbose = FALSE
     ),
@@ -223,7 +223,7 @@ test_that("run_hvg errors on invalid aggregation type", {
   expect_error(
     run_hvg(
       sceval,
-      var_method = "scran",
+      var_method = "scrapper",
       ngenes = 100,
       aggregation = "invalid_type",
       verbose = FALSE

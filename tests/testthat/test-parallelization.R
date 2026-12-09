@@ -54,7 +54,7 @@ test_that("run_hvg basic respects ncores parameter", {
   expect_equal(length(result_serial@gene_lists), length(result_parallel@gene_lists))
 })
 
-test_that("run_hvg scran respects ncores parameter", {
+test_that("run_hvg scrapper respects ncores parameter", {
   skip_if_not_installed("bluster")
   sceval <- create_test_scTypeEval()
   sceval <- run_processing_data(
@@ -67,7 +67,7 @@ test_that("run_hvg scran respects ncores parameter", {
   # Test with ncores = 1
   result_serial <- run_hvg(
     sceval,
-    var_method = "scran",
+    var_method = "scrapper",
     ncores = 1,
     verbose = FALSE
   )
@@ -75,7 +75,7 @@ test_that("run_hvg scran respects ncores parameter", {
   # Test with ncores = 2 (if available)
   result_parallel <- run_hvg(
     sceval,
-    var_method = "scran",
+    var_method = "scrapper",
     ncores = 2,
     verbose = FALSE
   )

@@ -6,7 +6,7 @@
 \usage{
 run_gene_markers(
   scTypeEval,
-  method = c("scran.findMarkers"),
+  method = c("scrapper.scoreMarkers"),
   ngenes_celltype = 50,
   aggregation = "single-cell",
   black_list = NULL,
@@ -23,10 +23,10 @@ run_gene_markers(
 \item{method}{A character string specifying the marker gene identification
 method. Currently supported:
 \itemize{
-\item \code{"scran.findMarkers"} — Uses \pkg{scrapper}'s
+\item \code{"scrapper.scoreMarkers"} — Uses \pkg{scrapper}'s
 \link[scrapper]{scoreMarkers} (the successor of \pkg{scran}'s \code{findMarkers}).
 }
-Default: \code{"scran.findMarkers"}.}
+Default: \code{"scrapper.scoreMarkers"}.}
 
 \item{ngenes_celltype}{Integer specifying the max number of marker genes to retain
 per cell type (default: \code{50}).}
@@ -65,7 +65,7 @@ stored in an \code{scTypeEval} object. The identified markers are stored in the
 \item Both cell identities and sample annotations are automatically extracted
 from the normalized data.
 \item Genes present in the blacklist (\code{black_list}) are removed before marker selection.
-\item For \code{"scran.findMarkers"}, \pkg{scrapper}'s \code{scoreMarkers} is applied
+\item For \code{"scrapper.scoreMarkers"}, \pkg{scrapper}'s \code{scoreMarkers} is applied
 blocking by sample. Per cell type, genes with a positive log-fold change and Cohen's d
 against at least 60\\% of the other cell types are ranked by that log-fold change.
 }
@@ -91,7 +91,7 @@ sceval <- run_processing_data(sceval, ident = "celltype",
 
 # Identify marker genes per cell type
 sceval <- run_gene_markers(sceval,
- method = "scran.findMarkers",
+ method = "scrapper.scoreMarkers",
  ngenes_celltype = 10,
  verbose = FALSE)
 

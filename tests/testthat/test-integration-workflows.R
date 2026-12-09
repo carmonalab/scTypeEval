@@ -30,7 +30,7 @@ test_that("Complete workflow from matrix to consistency metrics", {
   # Identify markers
   sceval <- run_gene_markers(
     sceval,
-    method = "scran.findMarkers",
+    method = "scrapper.scoreMarkers",
     ngenes_celltype = 30,
     verbose = FALSE
   )
@@ -63,7 +63,7 @@ test_that("Complete workflow from matrix to consistency metrics", {
   expect_true("single-cell" %in% names(sceval@data))
   expect_true("pseudobulk" %in% names(sceval@data))
   expect_true("HVG" %in% names(sceval@gene_lists))
-  expect_true("scran.findMarkers" %in% names(sceval@gene_lists))
+  expect_true("scrapper.scoreMarkers" %in% names(sceval@gene_lists))
   expect_true("single-cell" %in% names(sceval@reductions))
   expect_true("pseudobulk" %in% names(sceval@reductions))
   expect_true("Pseudobulk:Euclidean" %in% names(sceval@dissimilarity))

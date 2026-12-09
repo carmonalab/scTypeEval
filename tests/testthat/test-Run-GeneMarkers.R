@@ -1,16 +1,16 @@
-test_that("run_gene_markers identifies marker genes with scran.findMarkers", {
+test_that("run_gene_markers identifies marker genes with scrapper.scoreMarkers", {
   sceval <- create_processed_scTypeEval()
   
   sceval <- run_gene_markers(
     sceval,
-    method = "scran.findMarkers",
+    method = "scrapper.scoreMarkers",
     ngenes_celltype = 50,
     aggregation = "single-cell",
     verbose = FALSE
   )
   
-  expect_true("scran.findMarkers" %in% names(sceval@gene_lists))
-  expect_true(length(sceval@gene_lists[["scran.findMarkers"]]) > 0)
+  expect_true("scrapper.scoreMarkers" %in% names(sceval@gene_lists))
+  expect_true(length(sceval@gene_lists[["scrapper.scoreMarkers"]]) > 0)
 })
 
 
@@ -19,13 +19,13 @@ test_that("run_gene_markers respects ngenes_celltype parameter", {
   
   sceval <- run_gene_markers(
     sceval,
-    method = "scran.findMarkers",
+    method = "scrapper.scoreMarkers",
     ngenes_celltype = 20,
     verbose = FALSE
   )
   
   # Total markers should be reasonable given cell types
-  expect_true(length(sceval@gene_lists[["scran.findMarkers"]]) > 0)
+  expect_true(length(sceval@gene_lists[["scrapper.scoreMarkers"]]) > 0)
 })
 
 
@@ -34,13 +34,13 @@ test_that("run_gene_markers works with single-cell aggregation", {
   
   sceval <- run_gene_markers(
     sceval,
-    method = "scran.findMarkers",
+    method = "scrapper.scoreMarkers",
     ngenes_celltype = 50,
     aggregation = "single-cell",
     verbose = FALSE
   )
   
-  expect_true("scran.findMarkers" %in% names(sceval@gene_lists))
+  expect_true("scrapper.scoreMarkers" %in% names(sceval@gene_lists))
 })
 
 
@@ -55,13 +55,13 @@ test_that("run_gene_markers respects black_list parameter", {
   
   sceval <- run_gene_markers(
     sceval,
-    method = "scran.findMarkers",
+    method = "scrapper.scoreMarkers",
     ngenes_celltype = 50,
     verbose = FALSE
   )
   
   # Markers should not contain blacklisted genes
-  expect_true(!any(sceval@gene_lists[["scran.findMarkers"]] %in% black_genes))
+  expect_true(!any(sceval@gene_lists[["scrapper.scoreMarkers"]] %in% black_genes))
 })
 
 
@@ -73,13 +73,13 @@ test_that("run_gene_markers accepts custom black_list parameter", {
   
   sceval <- run_gene_markers(
     sceval,
-    method = "scran.findMarkers",
+    method = "scrapper.scoreMarkers",
     ngenes_celltype = 50,
     black_list = custom_black,
     verbose = FALSE
   )
   
-  expect_true(!any(sceval@gene_lists[["scran.findMarkers"]] %in% custom_black))
+  expect_true(!any(sceval@gene_lists[["scrapper.scoreMarkers"]] %in% custom_black))
 })
 
 
@@ -89,7 +89,7 @@ test_that("run_gene_markers errors without processed data", {
   expect_error(
     run_gene_markers(
       sceval,
-      method = "scran.findMarkers",
+      method = "scrapper.scoreMarkers",
       ngenes_celltype = 50,
       verbose = FALSE
     ),
@@ -104,7 +104,7 @@ test_that("run_gene_markers errors on invalid aggregation type", {
   expect_error(
     run_gene_markers(
       sceval,
-      method = "scran.findMarkers",
+      method = "scrapper.scoreMarkers",
       ngenes_celltype = 50,
       aggregation = "invalid_type",
       verbose = FALSE
@@ -136,7 +136,7 @@ test_that("run_gene_markers handles verbose parameter", {
   expect_message(
     sceval <- run_gene_markers(
       sceval,
-      method = "scran.findMarkers",
+      method = "scrapper.scoreMarkers",
       ngenes_celltype = 50,
       verbose = TRUE
     )
@@ -149,13 +149,13 @@ test_that("run_gene_markers handles ncores parameter", {
   
   sceval <- run_gene_markers(
     sceval,
-    method = "scran.findMarkers",
+    method = "scrapper.scoreMarkers",
     ngenes_celltype = 50,
     ncores = 1,
     verbose = FALSE
   )
   
-  expect_true("scran.findMarkers" %in% names(sceval@gene_lists))
+  expect_true("scrapper.scoreMarkers" %in% names(sceval@gene_lists))
 })
 
 
@@ -164,13 +164,13 @@ test_that("run_gene_markers returns genes present in the data", {
   
   sceval <- run_gene_markers(
     sceval,
-    method = "scran.findMarkers",
+    method = "scrapper.scoreMarkers",
     ngenes_celltype = 50,
     verbose = FALSE
   )
   
   available_genes <- rownames(sceval@data[["single-cell"]]@matrix)
-  expect_true(all(sceval@gene_lists[["scran.findMarkers"]] %in% available_genes))
+  expect_true(all(sceval@gene_lists[["scrapper.scoreMarkers"]] %in% available_genes))
 })
 
 
@@ -182,13 +182,13 @@ test_that("run_gene_markers works with multiple samples", {
   
   sceval <- run_gene_markers(
     sceval,
-    method = "scran.findMarkers",
+    method = "scrapper.scoreMarkers",
     ngenes_celltype = 50,
     verbose = FALSE
   )
   
-  expect_true("scran.findMarkers" %in% names(sceval@gene_lists))
-  expect_true(length(sceval@gene_lists[["scran.findMarkers"]]) > 0)
+  expect_true("scrapper.scoreMarkers" %in% names(sceval@gene_lists))
+  expect_true(length(sceval@gene_lists[["scrapper.scoreMarkers"]]) > 0)
 })
 
 
@@ -197,13 +197,13 @@ test_that("run_gene_markers identifies markers for multiple cell types", {
   
   sceval <- run_gene_markers(
     sceval,
-    method = "scran.findMarkers",
+    method = "scrapper.scoreMarkers",
     ngenes_celltype = 30,
     verbose = FALSE
   )
   
   # Should have markers for different cell types
-  markers <- sceval@gene_lists[["scran.findMarkers"]]
+  markers <- sceval@gene_lists[["scrapper.scoreMarkers"]]
   expect_true(length(markers) > 0)
   expect_true(length(unique(markers)) > 0)
 })
@@ -214,11 +214,11 @@ test_that("run_gene_markers handles progressbar parameter", {
   
   sceval <- run_gene_markers(
     sceval,
-    method = "scran.findMarkers",
+    method = "scrapper.scoreMarkers",
     ngenes_celltype = 50,
     progressbar = FALSE,
     verbose = FALSE
   )
   
-  expect_true("scran.findMarkers" %in% names(sceval@gene_lists))
+  expect_true("scrapper.scoreMarkers" %in% names(sceval@gene_lists))
 })
