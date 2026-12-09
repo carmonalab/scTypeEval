@@ -147,7 +147,7 @@ sceval <- run_processing_data(
   ident = "celltype",        # column in metadata defining identities (e.g. cell type)
   sample = "patient_id",     # column in metadata defining sample IDs
   min_samples = 5,           # minimum samples required to retain a cell type
-  min_cells = 10,            # minimum cells required per sample-celltype
+  min_cells = 10            # minimum cells required per sample-celltype
 )
 ```
 
