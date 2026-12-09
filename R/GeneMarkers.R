@@ -89,27 +89,31 @@ get_gene_var <- function(norm_mat,
                         bparam = BiocParallel::SerialParam(),
                         ...){
    
-   var <- scran::modelGeneVar(x = norm_mat,
-                              block = sample,
-                              BPPARAM = bparam,
-                              equiweight = equiweight,
-                              ...)
+   var <- scrapper::modelGeneVariances(x = norm_mat,
+                                       block = sample,
+                                       block.weight.policy = if(equiweight) "equal" else "variable",
+                                       num.threads = BiocParallel::bpnworkers(bparam),
+                                       ...)$statistics
    
-   hgv <- scran::getTopHVGs(var,
-                            n=ngenes)
-      
-   return(hgv)
+   top <- scrapper::chooseHighlyVariableGenes(var$residuals,
+                                              top = ngenes,
+                                              keep.ties = FALSE)
+   # most variable first
+   top <- top[order(var$residuals[top], decreasing = TRUE)]
+   
+   return(rownames(var)[top])
    
 }
 
 
 
-# get markers using scran findMarkers
+# get markers using scrapper::scoreMarkers: genes with the largest log-fold
+# change (delta.mean) against at least `min_prop` of the other cell types,
+# and a positive Cohen's d at the same quantile
 get_deg <- function(mat, # normalized gene expression matrix!,
                     ident,
                     block = NULL,
                     ngenes_celltype = 50,
-                    test_type = "t",
                     ncores = 1,
                     bparam = NULL,
                     progressbar = TRUE,
@@ -121,22 +125,22 @@ get_deg <- function(mat, # normalized gene expression matrix!,
                                 bparam = bparam,
                                 progressbar = progressbar)
    
-   de <- scran::findMarkers(x = mat,
-                            groups = ident,
-                            block = block,
-                            pval.type = "some",
-                            BPPARAM = param,
-                            min.prop = min_prop,
-                            test.type = test_type,
-                            ...)
+   q <- round(1 - min_prop, 10)
+   sc <- scrapper::scoreMarkers(x = mat,
+                                groups = ident,
+                                block = block,
+                                compute.summary.quantiles = q,
+                                num.threads = BiocParallel::bpnworkers(param),
+                                ...)
+   de <- scrapper::formatScoreMarkersResult(sc, rownames(mat))
    
    markers <- lapply(de,
                 function(d){
-                   d <- d |> 
-                      as.data.frame() |>
-                      dplyr::filter(FDR < 0.05) |>
-                      dplyr::arrange(dplyr::desc(summary.logFC)) |>
-                      head(ngenes_celltype)
+                   lfc <- d[[grep("^delta\\.mean\\.quantile", colnames(d), value = TRUE)]]
+                   cd <- d[[grep("^cohens\\.d\\.quantile", colnames(d), value = TRUE)]]
+                   keep <- which(lfc > 0 & (is.na(cd) | cd > 0))
+                   keep <- keep[order(lfc[keep], decreasing = TRUE)]
+                   d <- d[head(keep, ngenes_celltype), , drop = FALSE]
                    
                    return(rownames(d))
                 })

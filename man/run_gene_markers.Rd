@@ -23,8 +23,8 @@ run_gene_markers(
 \item{method}{A character string specifying the marker gene identification
 method. Currently supported:
 \itemize{
-\item \code{"scran.findMarkers"} — Uses \pkg{scran}'s
-\link[scran]{findMarkers} for differential expression analysis.
+\item \code{"scran.findMarkers"} — Uses \pkg{scrapper}'s
+\link[scrapper]{scoreMarkers} (the successor of \pkg{scran}'s \code{findMarkers}).
 }
 Default: \code{"scran.findMarkers"}.}
 
@@ -65,8 +65,9 @@ stored in an \code{scTypeEval} object. The identified markers are stored in the
 \item Both cell identities and sample annotations are automatically extracted
 from the normalized data.
 \item Genes present in the blacklist (\code{black_list}) are removed before marker selection.
-\item For \code{"scran.findMarkers"}, the \pkg{scran} method \code{findMarkers} is applied
-to identify differentially expressed genes per cell type while adjusting for sample effects.
+\item For \code{"scran.findMarkers"}, \pkg{scrapper}'s \code{scoreMarkers} is applied
+blocking by sample. Per cell type, genes with a positive log-fold change and Cohen's d
+against at least 60\\% of the other cell types are ranked by that log-fold change.
 }
 }
 \examples{

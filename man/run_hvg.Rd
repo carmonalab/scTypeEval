@@ -64,8 +64,8 @@ stored in the \code{gene_lists} slot under \code{"HVG"}.
 \item Genes present in the blacklist (\code{black_list}) are removed before HVG selection.
 \item Available HVG methods:
 \itemize{
-\item \code{"scran"}: Uses the \pkg{scran} \link[scran]{modelGeneVar} function to
-model gene-specific variance and identify biologically variable genes.
+\item \code{"scran"}: Uses \pkg{scrapper}'s \link[scrapper]{modelGeneVariances} function to
+(the successor of \pkg{scran}'s \code{modelGeneVar}) model gene-specific variance and identify biologically variable genes.
 \item \code{"basic"}: A simple variance-to-mean approach ranking genes by
 coefficient of variation, selecting the top \code{ngenes}.
 }

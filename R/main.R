@@ -498,8 +498,8 @@ add_processed_data <- function(scTypeEval,
 #' - Genes present in the blacklist (\code{black_list}) are removed before HVG selection.
 #' - Available HVG methods:
 #'   \itemize{
-#'     \item \code{"scran"}: Uses the \pkg{scran} \link[scran]{modelGeneVar} function to
-#'     model gene-specific variance and identify biologically variable genes.
+#'     \item \code{"scran"}: Uses \pkg{scrapper}'s \link[scrapper]{modelGeneVariances} function to
+#'     (the successor of \pkg{scran}'s \code{modelGeneVar}) model gene-specific variance and identify biologically variable genes.
 #'     \item \code{"basic"}: A simple variance-to-mean approach ranking genes by
 #'     coefficient of variation, selecting the top \code{ngenes}.
 #'   }
@@ -608,8 +608,8 @@ run_hvg <- function(scTypeEval,
 #' @param method A character string specifying the marker gene identification
 #'   method. Currently supported:
 #'   \itemize{
-#'     \item `"scran.findMarkers"` — Uses \pkg{scran}'s
-#'     \link[scran]{findMarkers} for differential expression analysis.
+#'     \item `"scran.findMarkers"` — Uses \pkg{scrapper}'s
+#'     \link[scrapper]{scoreMarkers} (the successor of \pkg{scran}'s \code{findMarkers}).
 #'   }
 #'   Default: `"scran.findMarkers"`.
 #' @param ngenes_celltype Integer specifying the max number of marker genes to retain
@@ -635,8 +635,9 @@ run_hvg <- function(scTypeEval,
 #' - Both cell identities and sample annotations are automatically extracted
 #'   from the normalized data.
 #' - Genes present in the blacklist (\code{black_list}) are removed before marker selection.
-#' - For `"scran.findMarkers"`, the \pkg{scran} method \code{findMarkers} is applied
-#'   to identify differentially expressed genes per cell type while adjusting for sample effects.
+#' - For `"scran.findMarkers"`, \pkg{scrapper}'s \code{scoreMarkers} is applied
+#'   blocking by sample. Per cell type, genes with a positive log-fold change and Cohen's d
+#'   against at least 60\% of the other cell types are ranked by that log-fold change.
 #'   
 #' @seealso \link{run_processing_data}, \link{add_processed_data}
 #'
